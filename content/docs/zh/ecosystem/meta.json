@@ -1,0 +1,9 @@
+{
+  "title": "工具与生态",
+  "pages": [
+    "gui-clients",
+    "backup-tools",
+    "monitoring",
+    "cdc"
+  ]
+}

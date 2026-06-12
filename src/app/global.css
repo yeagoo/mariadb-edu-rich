@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+@source '../../node_modules/fumadocs-ui/dist/**/*.js';
+
+/* MariaDB Brand Palette
+ * Seal Brown   #C24F00  — the sea lion mascot, accents & CTAs
+ * Teal Dark    #003545  — headings, dark surfaces
+ * Sky Mid      #1F7A8C  — links, hovers
+ * Sand         #FFF8F0  — light surface tint
+ */
+@theme {
+  --color-mariadb-seal: #c24f00;
+  --color-mariadb-seal-50: #fff4ec;
+  --color-mariadb-seal-100: #ffe0c8;
+  --color-mariadb-seal-200: #ffba8a;
+  --color-mariadb-seal-300: #ff944c;
+  --color-mariadb-seal-400: #e96b18;
+  --color-mariadb-seal-500: #c24f00;
+  --color-mariadb-seal-600: #9a3f00;
+  --color-mariadb-seal-700: #732f00;
+  --color-mariadb-seal-800: #4d1f00;
+  --color-mariadb-seal-900: #2b1100;
+
+  --color-mariadb-teal: #003545;
+  --color-mariadb-teal-50: #e6f0f3;
+  --color-mariadb-teal-100: #c0d8df;
+  --color-mariadb-teal-200: #8eb6c2;
+  --color-mariadb-teal-300: #5c93a4;
+  --color-mariadb-teal-400: #2f7184;
+  --color-mariadb-teal-500: #155366;
+  --color-mariadb-teal-600: #003545;
+  --color-mariadb-teal-700: #002935;
+  --color-mariadb-teal-800: #001d25;
+  --color-mariadb-teal-900: #001016;
+
+  --color-mariadb-sky: #1f7a8c;
+  --color-mariadb-sand: #fff8f0;
+}
+
+:root {
+  --color-fd-primary: var(--color-mariadb-seal-500);
+  --color-fd-accent: var(--color-mariadb-sky);
+  --color-fd-accent-foreground: #ffffff;
+  --color-fd-ring: var(--color-mariadb-seal-400);
+}
+
+.dark {
+  --color-fd-primary: var(--color-mariadb-seal-300);
+  --color-fd-accent: var(--color-mariadb-sky);
+  --color-fd-accent-foreground: #ffffff;
+  --color-fd-ring: var(--color-mariadb-seal-200);
+}

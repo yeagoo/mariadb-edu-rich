@@ -1,0 +1,11 @@
+{
+  "title": "AI / Agent 时代",
+  "pages": [
+    "mcp-server",
+    "text-to-sql",
+    "rag-with-vector",
+    "agent-rules-templates",
+    "agent-accidents",
+    "schema-doc-generator"
+  ]
+}

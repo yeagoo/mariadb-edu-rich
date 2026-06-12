@@ -1,0 +1,88 @@
+---
+title: 5-minute Quickstart
+description: Three shortest paths to a working MariaDB — Docker, native install, or cloud
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Tabs items={['Docker (recommended)', 'macOS / Homebrew', 'Linux / apt']}>
+
+<Tab value="Docker (recommended)">
+
+```bash
+docker run -d --name mariadb-dev \
+  -e MARIADB_ROOT_PASSWORD=devpass \
+  -e MARIADB_DATABASE=playground \
+  -p 3306:3306 \
+  mariadb:lts
+
+docker exec -it mariadb-dev mariadb -uroot -pdevpass playground
+```
+
+Then try:
+
+```sql
+SELECT VERSION();
+CREATE TABLE hello (id INT, msg VARCHAR(64));
+INSERT INTO hello VALUES (1, 'Hello MariaDB');
+SELECT * FROM hello;
+```
+
+</Tab>
+
+<Tab value="macOS / Homebrew">
+
+```bash
+brew install mariadb
+brew services start mariadb
+mariadb -u root
+
+# recommended:
+sudo mariadb-secure-installation
+```
+
+</Tab>
+
+<Tab value="Linux / apt">
+
+Ubuntu 24.04, official MariaDB repo:
+
+```bash
+sudo apt update
+sudo apt install -y apt-transport-https curl
+sudo curl -o /etc/apt/keyrings/mariadb-keyring.pgp \
+  https://mariadb.org/mariadb_release_signing_key.pgp
+echo "deb [signed-by=/etc/apt/keyrings/mariadb-keyring.pgp] \
+  https://deb.mariadb.org/12.3/ubuntu noble main" \
+  | sudo tee /etc/apt/sources.list.d/mariadb.sources
+sudo apt update
+sudo apt install -y mariadb-server
+sudo mariadb-secure-installation
+```
+
+</Tab>
+
+</Tabs>
+
+## What version did I just install?
+
+```sql
+SELECT VERSION();
+-- e.g. 11.4.4-MariaDB
+```
+
+| Version | Status | Use it for |
+|---|---|---|
+| `12.3.x` | **Latest LTS** (2026-05) | Production |
+| `11.8.x` | LTS, VECTOR GA (until 2028) | Still maintained; pick for vectors |
+| `11.4.x` | LTS until 2029 (last 5-year one) | Conservative deployments |
+| `12.2.x` / `12.1.x` / `12.0.x` | Old rolling mainline, now EOL | Superseded by 12.3 — don't start new |
+| `10.11.x` | Previous LTS | Older deployments |
+| `≤ 10.6.x` | EOL or near EOL (10.6 → 2026-07) | Upgrade ASAP |
+
+See [Versions & forks](/en/docs/versions).
+
+<Callout type="info">
+**Can't connect?** Check port conflicts (`lsof -i :3306`), docker logs, and the password.
+</Callout>
