@@ -56,11 +56,13 @@ src/
     source.ts                        fumadocs loader + lucideIconsPlugin
     layout.shared.tsx                Nav + translations + githubUrl
   mdx-components.tsx
-  proxy.ts                           Next 16: locale rewrite middleware
+  middleware.ts                      locale rewrite (Edge runtime; OpenNext 不支持 Next 16 的 Node.js proxy.ts)
 content/docs/
   zh/  en/  ko/  es/  pt/            MDX content, dir-parser i18n
 source.config.ts                     fumadocs-mdx config
 next.config.mjs                      createMDX wrapper
+wrangler.jsonc                       Cloudflare Workers config (OpenNext)
+open-next.config.ts                  OpenNext Cloudflare adapter config
 vercel.ts                            Vercel deployment config
 DEVELOPMENT.md                       📓 详细开发记录
 ```
@@ -85,13 +87,25 @@ DEVELOPMENT.md                       📓 详细开发记录
 
 ## Deploy
 
+### Cloudflare Workers（OpenNext，当前线上）
+
+```bash
+pnpm preview          # 在 workerd 运行时本地验证（部署前必跑）
+pnpm deploy           # opennextjs-cloudflare build && deploy
+# 线上: https://mariadb-edu-rich.vobe.workers.dev
+```
+
+> 用 [OpenNext](https://opennext.js.org/cloudflare) 适配器跑 Next.js 16（SSR + 230 静态页）。
+> 多账号时用 `CLOUDFLARE_ACCOUNT_ID=<id> pnpm deploy` 指定账号。
+> 自定义域名在 Workers & Pages → Settings → Domains & Routes 绑定（域名需托管在 Cloudflare）。
+
+### Vercel（备选）
+
 ```bash
 vercel link
 vercel deploy --prod
 # 域名: mariadb.edu.rich
 ```
-
-> Vercel CLI 老版本可能漏特性，建议 `pnpm add -g vercel@latest` 升到最新。
 
 ## Contributing
 

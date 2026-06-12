@@ -8,3 +8,8 @@ out
 .DS_Store
 tsconfig.tsbuildinfo
 .claude/settings.local.json
+
+# Cloudflare / OpenNext
+.open-next
+.wrangler
+cloudflare-env.d.ts
